@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Details</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h2>Chat Details</h2>
+
+    <div class="chat">
+
+        <p><b>From :</b> <%= chat.from %></p>
+
+        <p><b>To :</b> <%= chat.to %></p>
+
+        <div class="msg">
+            <p><%= chat.msg %></p>
+        </div>
+
+        <p>
+            <b>Date :</b>
+            <%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %>
+        </p>
+
+        <p>
+            <b>Time :</b>
+            <%= chat.created_at.toString().split(" ")[4] %>
+        </p>
+
+    </div>
+
+    <br>
+
+    <a href="/chats">
+        <button>⬅ Back</button>
+    </a>
+
+</body>
+</html>

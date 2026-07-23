@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Mini WhatsApp</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+          <header>
+              Mini WhatsApp 💬
+          </header>
+    <h3>All Chats!</h3>
+
+    <div class="top-bar">
+
+    <form action="/chats" method="GET" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by sender..."
+        >
+        <button>Search</button>
+    </form>
+
+    <form action="/chats/new">
+        <button>+ New Chat</button>
+    </form>
+</div>
+    
+</br>
+       <% if(chats.length == 0){ %>
+
+       <h2>No Chats Found 😔</h2>
+
+       <% } %>
+
+    <% for(let chat of chats){ %>
+    <div class="chat">
+        <p class="sender">
+         From:
+        <i><%= chat.from %></i>
+        </p>
+
+        <div class="msg">
+            <p><%= chat.msg %></p>
+            
+       <div style="margin-top:10px;">
+
+           <form method="GET" action="/chats/<%= chat._id %>">
+                <button>View</button>
+            </form>
+
+           <form method="GET" action="/chats/<%= chat._id %>/edit">
+           <button>Edit</button>
+           </form>
+
+           <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE"
+           onsubmit="return confirm('Are you sure you want to delete this chat?')">
+
+            <button>Delete</button>
+
+           </form>
+
+</div>
+    
+        <p class="receiver">
+        Received by
+       <i><%= chat.to %></i>
+       </p>
+        <hr/>
+        <p class="date">
+            <%= chat.created_at.toString().split(" ")[4] %> |
+            <%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %>
+        </p>
+    </div>
+</div>
+    <hr/>
+    
+<%}%>
+</body>
+</html>
+
